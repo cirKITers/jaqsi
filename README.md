@@ -14,6 +14,8 @@ Circuits support JAX differentiation, `jit`, and `vmap`.
 
 At the pulse level, JAQSI integrates each gate's time-dependent Hamiltonian. Its quantum optimal control module tunes pulse parameters against target unitaries.
 
+Checkout our [Arxiv Paper](https://doi.org/10.48550/arXiv.2610.05086) to learn more.
+
 ## 🚀 Getting Started
 
 ```sh
