@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480">
+  <style>
+    body { padding: 25px; }
+    .container {
+      margin:auto;
+      border-radius:20px;
+      box-shadow: 5px 5px 25px #111;
+      font-family:ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,Liberation Mono,monospace;
+      font-size:14px;
+      color:#d4d4d4;
+      background:#272a35;
+    }
+    .top {padding:10px}
+    .button-l,.button-m,.button-r {display:inline-block;width:12px;height:12px;
+                                   border-radius:50%;margin-left:5px;}
+    .button-l {background:#ff5f56;}
+    .button-m {background:#ffbd2e;}
+    .button-r {background:#27c93f;}
+    .content {padding-left:22px; padding-bottom:16px; line-height:1.45}
+
+    @keyframes cursor{
+      0%,49%{border-right-color:transparent;}
+      50%,100%{border-right-color:#d4d4d4;}
+    }
+
+    /* same syntax colors as qml-essentials */
+    .py-mod {color:#c972c1;}
+    .py-dir {color:#447bdd;}
+    .py-str {color:#2fb170;}
+    .py-int {color:#e15a46;}
+
+    /* typewriter: each line grows to its character count */
+    .line {
+      margin:0;width:0;border-right:0.15em solid transparent;
+      overflow:hidden;display:inline-block;white-space:pre;vertical-align:bottom;
+    }
+    @keyframes type-00{from{width:0ch;}to{width:23ch;}}
+    .line-00{animation:type-00 0.6s 0.0s steps(23,end) forwards, cursor 0.6s linear 0.0s 1;}
+    @keyframes type-01{from{width:0ch;}to{width:39ch;}}
+    .line-01{animation:type-01 0.6s 0.6s steps(39,end) forwards, cursor 0.6s linear 0.6s 1;}
+    @keyframes type-03{from{width:0ch;}to{width:30ch;}}
+    .line-03{animation:type-03 0.6s 1.2s steps(30,end) forwards, cursor 0.6s linear 1.2s 1;}
+    @keyframes type-04{from{width:0ch;}to{width:31ch;}}
+    .line-04{animation:type-04 0.6s 1.8s steps(31,end) forwards, cursor 0.6s linear 1.8s 1;}
+    @keyframes type-06{from{width:0ch;}to{width:18ch;}}
+    .line-06{animation:type-06 0.6s 2.4s steps(18,end) forwards, cursor 0.6s linear 2.4s 1;}
+    @keyframes type-07{from{width:0ch;}to{width:24ch;}}
+    .line-07{animation:type-07 0.6s 3.0s steps(24,end) forwards, cursor 0.6s linear 3.0s 1;}
+    @keyframes type-08{from{width:0ch;}to{width:39ch;}}
+    .line-08{animation:type-08 0.6s 3.6s steps(39,end) forwards, cursor 0.6s linear 3.6s 1;}
+    @keyframes type-09{from{width:0ch;}to{width:46ch;}}
+    .line-09{animation:type-09 0.6s 4.2s steps(46,end) forwards, cursor 0.6s linear 4.2s 1;}
+    @keyframes type-10{from{width:0ch;}to{width:27ch;}}
+    .line-10{animation:type-10 0.6s 4.8s steps(27,end) forwards, cursor 0.6s linear 4.8s 1;}
+    @keyframes type-12{from{width:0ch;}to{width:36ch;}}
+    .line-12{animation:type-12 0.6s 5.4s steps(36,end) forwards, cursor 0.6s linear 5.4s 1;}
+    @keyframes type-13{from{width:0ch;}to{width:12ch;}}
+    .line-13{animation:type-13 0.6s 6.0s steps(12,end) forwards, cursor 0.6s linear 6.0s 1;}
+    @keyframes type-14{from{width:0ch;}to{width:54ch;}}
+    .line-14{animation:type-14 0.6s 6.6s steps(54,end) forwards, cursor 0.6s linear 6.6s 1;}
+    @keyframes type-15{from{width:0ch;}to{width:55ch;}}
+    .line-15{animation:type-15 0.6s 7.2s steps(55,end) forwards, cursor 0.6s linear 7.2s 1;}
+    @keyframes type-16{from{width:0ch;}to{width:49ch;}}
+    .line-16{animation:type-16 0.6s 7.8s steps(49,end) forwards, cursor 0.6s linear 7.8s 1;}
+  </style>
+
+  <foreignObject x="0" y="0" width="100%" height="100%">
+    <body xmlns="http://www.w3.org/1999/xhtml">
+      <div class="container">
+        <div class="top">
+          <span class="button-l"></span>
+          <span class="button-m"></span>
+          <span class="button-r"></span>
+        </div>
+        <div class="content">
+          <span class="line line-00"><span class="py-dir">import</span> <span class="py-mod">jax.numpy</span> <span class="py-dir">as</span> jnp</span><br/>
+          <span class="line line-01"><span class="py-dir">from</span> <span class="py-mod">jaqsi</span> <span class="py-dir">import</span> Script, Gates, PauliZ</span><br/>
+          <br/>
+          <span class="line line-03">noise = {<span class="py-str">"Depolarizing"</span>: <span class="py-int">0.02</span>}</span><br/>
+          <span class="line line-04">xs = jnp.linspace(<span class="py-int">0</span>, jnp.pi, <span class="py-int">8</span>)</span><br/>
+          <br/>
+          <span class="line line-06"><span class="py-dir">def</span> circuit(x, w):</span><br/>
+          <span class="line line-07">    Gates.RX(x, wires=<span class="py-int">0</span>)</span><br/>
+          <span class="line line-08">    Gates.RY(w[0], wires=<span class="py-int">0</span>, pulse=<span class="py-dir">True</span>)</span><br/>
+          <span class="line line-09">    Gates.CX(wires=[0, <span class="py-int">1</span>], noise_params=noise)</span><br/>
+          <span class="line line-10">    Gates.RY(w[1], wires=<span class="py-int">1</span>)</span><br/>
+          <br/>
+          <span class="line line-12">script = Script(circuit, n_qubits=<span class="py-int">2</span>)</span><br/>
+          <span class="line line-13"><span class="py-dir">def</span> loss(w):</span><br/>
+          <span class="line line-14">    y = script.execute(type=<span class="py-str">"expval"</span>, obs=[PauliZ(<span class="py-int">1</span>)],</span><br/>
+          <span class="line line-15">                       args=(xs, w), in_axes=(<span class="py-int">0</span>, <span class="py-dir">None</span>))</span><br/>
+          <span class="line line-16">    <span class="py-dir">return</span> jnp.mean((y[:, <span class="py-int">0</span>] - jnp.cos(xs)) ** <span class="py-int">2</span>)</span><br/>
+        </div>
+      </div>
+    </body>
+  </foreignObject>
+</svg>

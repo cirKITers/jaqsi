@@ -30,20 +30,15 @@ pip install "jaqsi[cuda13]" # use cuda12 if needed
 
 The [pulse guide](docs/pulses.md) has a few device tips for GPU runs.
 
-```python
-import jaqsi
-import jax.numpy as jnp
 
-def circuit(theta):
-    jaqsi.Gates.RX(theta[0], wires=0)
-    jaqsi.Gates.CX(wires=[0, 1])
+<p align="center">
+<img src="docs/figures/code.svg" width="640" title="Code Example">
+</p>
+<p align="center">
+<img src="docs/figures/loss.svg" width="640" title="Loss Curve">
+</p>
 
-script = jaqsi.Script(circuit, n_qubits=2)
-theta = jnp.array([0.5])
-script.execute(type="expval", obs=[jaqsi.PauliZ(wires=0)], args=(theta,))
-```
-
-That is a complete circuit. The [documentation](https://cirkiters.github.io/jaqsi/) has more examples to try.
+The [documentation](https://cirkiters.github.io/jaqsi/) has more examples to try.
 
 For quantum Fourier models, [qml-essentials](https://github.com/cirKITers/qml-essentials) builds on JAQSI and provides ansätze, expressibility, entangling capability, and Fourier analysis tools.
 
