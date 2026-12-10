@@ -45,6 +45,15 @@ script.execute(type="expval", obs=[jaqsi.PauliZ(wires=0)], args=(theta,))
 
 To go below the gate level, simulate [pulses](pulses.md) and tune their parameters with [quantum optimal control](references.md#quantum_optimal_control).
 
+Gates, pulses, and noise mix freely in one differentiable circuit. Here, a pulse-level and a noisy gate are trained to fit a cosine:
+
+<p align="center">
+<img src="figures/code.svg" width="640" title="Code Example">
+</p>
+<p align="center">
+<img src="figures/loss.svg" width="640" title="Loss Curve">
+</p>
+
 For tools built on top of JAQSI, including quantum Fourier model ansätze, expressibility, entangling capability, and Fourier analysis, see [qml-essentials](https://github.com/cirKITers/qml-essentials).
 
 Ideas and bug reports are welcome too; see the [contribution guide](https://github.com/cirKITers/jaqsi/blob/main/CONTRIBUTING.md).
